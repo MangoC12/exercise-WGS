@@ -4,8 +4,8 @@
 
 ```
 gsutil
-bwa
-samtools
+bwa  /minimap2
+samtools /mamba
 bcftools
 ```
 
@@ -25,6 +25,6 @@ The paired-end DNA sequencing data are in `fq`.
    (Hint: There are two real somatic mutations in this synthetic dataset.)
 
 2. Describe how your pipeline can be modified to produce high quality mutation
-   calls. Describe key steps that need to be added to the pipeline so that
+   calls. Describe key steps that need to be added to the pipeline so that 
    it can used in production.
 

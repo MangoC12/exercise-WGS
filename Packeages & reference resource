@@ -1,0 +1,73 @@
+# Whole-exome sequencing Packeages
+
+# 数据准备阶段
+sra-tools # 从SRA数据库下载测序数据
+fastqc # 测序数据的质量评估
+multiqc # 汇总多个FastQC报告
+
+# 数据预处理阶段
+trimmomatic # 用于测序数据的修剪和过滤
+fastp # 测序数据的质量控制和修剪
+cutadapt # 去除测序数据中的接头序列
+
+# 比对阶段（将reads对齐到参考基因组）
+bwa # 将测序数据比对到参考基因组
+bowtie2 # 另一种常用的比对工具
+minimap2 # 用于长读长测序数据的比对
+hisat2 # RNA-seq数据的比对,偶尔也可以用于DNA-seq
+samtools # 处理比对后的SAM/BAM文件
+picard # 处理BAM文件，如去除重复序列
+
+#比对结果处理（转换/排序/去重）
+samtools view # 转换SAM到BAM
+samtools sort # 排序BAM文件
+samtools index # 索引BAM文件
+picard MarkDuplicates # 标记重复序列
+picard AddOrReplaceReadGroups # 添加或替换读取组信息
+picard BuildBamIndex # 构建BAM索引
+picard CreateSequenceDictionary # 创建参考基因组的序列字典
+sambamba # 高效处理BAM文件的工具,与samtools类似，但速度更快
+biobambam2 # 另一个高效处理BAM文件的工具
+bedtools # 处理和分析BAM文件与基因组注释文件的交集
+qualimap # 评估BAM文件的质量
+mosdepth # 计算测序覆盖度
+
+# 变异检测阶段
+gatk # 用于变异检测和基因组分析的综合工具包
+annovar # 用于注释变异
+snpEff # 用于注释和预测变异的影响
+VEP (Ensembl Variant Effect Predictor) # 用于注释变异,兼容多种物种和数据库
+
+# 可选的下游分析工具
+vcftools # 用于处理和分析VCF文件
+plink # 用于群体遗传学分析
+bedtools # 用于处理和分析基因组区域数据
+IGV (Integrative Genomics Viewer) # 用于可视化基因组数据和变异(GUI工具)
+
+
+# 数据库和参考文件
+# 参考基因组（Reference Genome）
+Homo_sapiens_assembly38.fasta #人类 GRCh38 基因组主序列（主参考），FASTA 格式
+Homo_sapiens_assembly38.dict #人类 GRCh38 基因组主序列的字典文件，GATK工具使用
+Homo_sapiens_assembly38.fasta.fai #FASTA 的快速索引文件，由 samtools faidx 生成
+Homo_sapiens_assembly38.fasta.64.* #bwa使用的 自定义索引（.amb, .ann, .bwt, .pac, .sa, .alt 等）
+                                #文件扩展名	        含义与作用
+                                .amb	            ambiguous nucleotides 信息
+                                .ann	            annotation 文件
+                                .bwt	            Burrows-Wheeler Transform 数据结构，核心的压缩索引
+                                .pac	            Packed DNA sequence/压缩的 DNA 信息
+                                .sa	                Suffix Array/供快速定位比对位置
+                                .alt	            ALT contigs 信息，用于支持 GRCh38 的 alternate locus
+                                .mmi                minimap2 使用的索引文件
+Homo_sapiens_assembly38.known_indels.vcf.gz + .tbi #已知的 indel 数据（Mills 等），用于 indel realignment 或过滤
+Homo_sapiens_assembly38.dbsnp138.vcf + .idx #dbSNP 提供的已知突变点，用于过滤/注释变异
+
+#变异数据库（Variant Resource Sets）
+1000G_phase1.snps.high_confidence.hg38.vcf.gz + .tbi #1000 Genomes 的高置信 SNP 数据，用于 SNP 过滤或训练
+Mills_and_1000G_gold_standard.indels.hg38.vcf.gz + .tbi #indel 的黄金标准，用于 indel filtering/VQSR
+1000G_omni2.5.hg38.vcf.gz + .tbi #来自 Omni2.5 SNP array 的变异集，常用于 VQSR 训练
+1000G_phase3.integrated.sites_only.no_MATCHED_REV.hg38.vcf + .idx #1000G Phase3 集成突变，用于训练/比较
+hapmap_3.3.hg38.vcf.gz + .tbi #HapMap 项目数据，广泛用于 SNP filtering/VQSR
+Axiom_Exome_Plus.genotypes.all_populations.poly.hg38.vcf.gz + .tbi #Axiom exome array 多态性数据库，用于 exome 研究
+
+wgs_calling_regions.hg38.interval_list #目标区域列表（interval），如 exome panel，用于限制 calling 范围
