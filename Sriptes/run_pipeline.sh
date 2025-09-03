@@ -76,8 +76,11 @@ bcftools view \
 bcftools index results/somatic.highconf.vcf.gz
 
 # view results
+# view all
 bcftools view results/somatic.highconf.vcf.gz | less -s
+# view number
 bcftools view results/somatic.highconf.vcf.gz \
   | grep -v '^#' \
-  | wc -l #查看变异数量
-bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t[%GT]\n' results/somatic.highconf.vcf.gz | less #查看每条变异的基本内容（位置 + 碱基 + 基因型）
+  | wc -l 
+# view every ALT's basic anotation
+bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t[%GT]\n' results/somatic.highconf.vcf.gz | less 
